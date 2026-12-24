@@ -39,11 +39,20 @@ export default function TripMap({ plan, selected, onSelect, hour, heatVisible, f
   // Create the map once.
   useEffect(() => {
     const m = L.map(el.current, { preferCanvas: true, zoomControl: true }).setView([39.5, -98.35], 4);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-      attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-      maxZoom: 18,
+    // Esri's keyless light-gray basemap; its labels sit in their own pane above the heatmap.
+    const esri = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas";
+    L.tileLayer(`${esri}/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}`, {
+      attribution: "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors",
+      maxZoom: 16,
     }).addTo(m);
     m.createPane("heat").style.zIndex = 350;
+    const labels = m.createPane("labels");
+    labels.style.zIndex = 380;
+    labels.style.pointerEvents = "none";
+    L.tileLayer(`${esri}/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}`, {
+      pane: "labels",
+      maxZoom: 16,
+    }).addTo(m);
     layers.current.renderer = L.canvas({ padding: 0.5 });
     layers.current.heatRenderer = L.canvas({ pane: "heat", padding: 0.5 });
     map.current = m;
