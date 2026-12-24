@@ -2,6 +2,8 @@
 
 React + Django app that helps a truck driver pick the safest route. It weighs forecast weather at the time the truck reaches each point, the load weight and the travel time.
 
+**Live app:** https://weather-truck-routing-hazel.vercel.app (hosted on Vercel)
+
 ## What it does
 
 1. **Input:** origin and destination (with place search), departure time, load weight, and a checkpoint interval of 10, 25 or 50 miles.
