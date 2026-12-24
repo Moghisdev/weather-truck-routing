@@ -1,0 +1,70 @@
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body { font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1b2433; background: #f4f6f8; }
+button { font: inherit; cursor: pointer; }
+
+.app { display: grid; grid-template-columns: 400px 1fr; height: 100%; }
+.panel { overflow-y: auto; padding: 16px; background: #fff; border-right: 1px solid #dde2e8; }
+.panel h1 { font-size: 18px; margin: 0 0 12px; }
+.panel h2 { font-size: 14px; margin: 16px 0 6px; }
+.map-area { position: relative; }
+.map { height: 100%; width: 100%; }
+
+.trip-form { display: grid; gap: 10px; }
+.field { display: grid; gap: 4px; position: relative; }
+.field > span { font-size: 12px; font-weight: 600; color: #566173; }
+.field input { padding: 8px; border: 1px solid #c8cfd8; border-radius: 6px; font: inherit; width: 100%; }
+.row { display: grid; grid-template-columns: 1fr 120px; gap: 8px; }
+.suggestions { position: absolute; top: 100%; left: 0; right: 0; z-index: 1000; margin: 2px 0 0; padding: 0;
+  list-style: none; background: #fff; border: 1px solid #c8cfd8; border-radius: 6px; box-shadow: 0 4px 12px #0002; }
+.suggestions li { padding: 7px 9px; cursor: pointer; }
+.suggestions li:hover { background: #eef3fa; }
+.segmented { display: flex; border: 1px solid #c8cfd8; border-radius: 6px; overflow: hidden; }
+.segmented button { flex: 1; padding: 7px; border: 0; background: #fff; }
+.segmented button + button { border-left: 1px solid #c8cfd8; }
+.segmented button.active { background: #1b2433; color: #fff; }
+.primary { padding: 10px; border: 0; border-radius: 6px; background: #1d5fd1; color: #fff; font-weight: 600; }
+.primary:disabled { background: #9db3d9; cursor: default; }
+
+.hint { color: #6b7686; font-size: 12px; }
+.error { color: #b3261e; background: #fdecea; padding: 8px; border-radius: 6px; }
+.warning { color: #7a4b00; background: #fff4d6; padding: 8px; border-radius: 6px; margin: 6px 0; }
+.reason { margin: 14px 0 8px; }
+
+.route-card { display: block; width: 100%; text-align: left; margin-top: 8px; padding: 10px;
+  border: 1px solid #dde2e8; border-radius: 8px; background: #fff; }
+.route-card.selected { border-color: #1b2433; box-shadow: 0 0 0 1px #1b2433; }
+.route-head { display: flex; align-items: center; gap: 6px; }
+.route-name { font-weight: 700; }
+.badge { background: #1d5fd1; color: #fff; font-size: 11px; padding: 1px 6px; border-radius: 10px; }
+.level { margin-left: auto; color: #fff; font-size: 11px; padding: 1px 6px; border-radius: 10px; }
+.route-stats { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 6px 0; color: #3c4656; }
+.route-miles { font-size: 12px; color: #6b7686; margin-top: 4px; }
+.risk-bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: #eee; }
+
+.heatmap-control { margin-top: 14px; padding: 10px; background: #f4f6f8; border-radius: 8px; }
+.heat-head { display: flex; justify-content: space-between; font-weight: 600; }
+.heat-head label { display: flex; gap: 6px; align-items: center; }
+.heat-row { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
+.heat-row input { flex: 1; }
+.play { width: 32px; height: 28px; border: 1px solid #c8cfd8; border-radius: 6px; background: #fff; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; }
+.legend i, .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+
+.table-wrap { max-height: 320px; overflow-y: auto; border: 1px solid #dde2e8; border-radius: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th { position: sticky; top: 0; background: #f4f6f8; text-align: left; padding: 5px; }
+td { padding: 4px 5px; border-top: 1px solid #eef0f3; white-space: nowrap; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: #eef3fa; }
+.table-wrap .hint { display: block; padding: 6px; }
+
+.loading { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 1000;
+  background: #1b2433; color: #fff; padding: 8px 14px; border-radius: 20px; }
+.truck-icon { color: #1b2433; font-size: 18px; text-shadow: 0 0 3px #fff, 0 0 3px #fff; text-align: center; line-height: 20px; }
+
+@media (max-width: 800px) {
+  .app { grid-template-columns: 1fr; grid-template-rows: 55vh 1fr; }
+  .map-area { grid-row: 1; }
+  .panel { grid-row: 2; border-right: 0; }
+}
