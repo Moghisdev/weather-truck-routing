@@ -64,9 +64,9 @@ Production-style: `cd frontend && npm run build`, then Django serves the built a
 
 Tests: `cd backend && python manage.py test planner` (risk thresholds, load rules, ranking order, checkpoint placement, forecast hour selection, API validation).
 
-## Deploy (Render, free)
+## Deploy (Vercel, free)
 
-`render.yaml` defines a single free web service: the build installs Python packages and builds React, then gunicorn serves both. On Render choose **New → Blueprint**, pick this repo, and apply. Free instances sleep after 15 idle minutes, so the first visit after that takes about a minute.
+`vercel.json` builds the React app as static files and runs Django as one Python serverless function (`api/index.py`) that handles every `/api/*` request. On vercel.com choose **Add New → Project**, import this repo and click **Deploy**; no settings or environment variables are needed. `DJANGO_SECRET_KEY` is optional because the app has no sessions or database.
 
 ## Limitations
 

@@ -1,0 +1,4 @@
+# Used by Vercel's Python runtime; the same packages as backend/requirements.txt.
+Django>=5.2,<6.0
+requests>=2.32
+whitenoise>=6.8
